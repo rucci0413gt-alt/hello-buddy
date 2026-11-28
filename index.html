@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELLO BUDDY</title>
+<meta name="description" content="僕とバディ（AI）のガチ共同運営。ココナラの店「訳師堂」、note、海外向けの仕事まで、僕達の実作業を日々アップしています。">
+<link rel="icon" type="image/png" href="assets/mascot.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HELLO BUDDY">
+<meta property="og:description" content="僕とバディ（AI）のガチ共同運営。ココナラの店「訳師堂」、note、海外向けの仕事まで、僕達の実作業を日々アップしています。">
+<meta property="og:image" content="assets/hero-band.png">
+<!-- TODO: 公開後に og:url を実際のURLへ差し替える（例: https://hello-buddy.vercel.app/ ）
+<meta property="og:url" content="https://example.com/">
+-->
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --sky:#4ea8e6;
+    --sky-dark:#2b7fc4;
+    --sky-light:#e8f4fd;
+    --yellow:#ffd21f;
+    --yellow-light:#fff7d1;
+    --red:#e63329;
+    --ink:#243b53;
+    --ink-soft:#52606d;
+    --cream:#fffdf6;
+    --card:#ffffff;
+    --line:#dbe7f3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.7;
+  }
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;}
+  .hero-top{padding:0;line-height:0;}
+  .hero-bottom{background:var(--yellow);padding:12px 0 18px;}
+  .hero-stage{
+    position:relative;
+    width:100%;
+    aspect-ratio:1000/455;
+    overflow:hidden;
+    container-type:inline-size;
+  }
+  .hero-final,.hero-video{
+    position:absolute;inset:0;
+    display:block;width:100%;height:100%;
+    object-fit:cover;
+    object-position:50% 50%;
+  }
+  .hero-video{transition:opacity .35s ease;}
+  .hero-video.is-done{opacity:0;pointer-events:none;}
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;
+    margin:-1px;padding:0;border:0;
+    overflow:hidden;clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+  .hero .lead{
+    margin:0 auto;max-width:640px;
+    font-size:clamp(1rem,2.6vw,1.15rem);
+    font-weight:700;color:var(--ink);
+  }
+  .hero .sub{
+    margin:6px auto 0;max-width:640px;
+    font-size:.95rem;color:var(--ink);
+  }
+  .hero .buttons{margin-top:14px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;padding:12px 26px;border-radius:999px;
+    font-weight:700;font-size:.95rem;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(36,59,83,.2);}
+  .btn-white{background:#fff;color:var(--sky-dark);}
+  .btn-ink{background:var(--ink);color:#fff;}
+
+  /* ---------- sections ---------- */
+  section{padding:40px 0 8px;}
+  h2{
+    font-size:1.5rem;font-weight:900;letter-spacing:.05em;
+    display:flex;align-items:center;gap:10px;margin-bottom:8px;
+  }
+  h2::before{
+    content:"";width:14px;height:14px;border-radius:50%;
+    background:var(--yellow);border:3px solid var(--sky);flex:none;
+  }
+  .sec-lead{color:var(--ink-soft);font-size:.95rem;margin-bottom:20px;}
+
+  /* ---------- service cards ---------- */
+  .grid{
+    display:grid;gap:18px;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  }
+  .card{
+    background:var(--card);border:2px solid var(--line);border-radius:18px;
+    padding:22px 20px;display:flex;flex-direction:column;gap:8px;
+  }
+  .card h3{font-size:1.08rem;font-weight:800;}
+  .card p{font-size:.9rem;color:var(--ink-soft);flex:1;}
+  .card .price{font-size:1.15rem;font-weight:900;color:var(--sky-dark);}
+  .card .price small{font-size:.8rem;font-weight:700;}
+  .card .go{
+    margin-top:6px;display:inline-block;text-align:center;
+    background:var(--sky);color:#fff;font-weight:700;font-size:.9rem;
+    padding:10px 16px;border-radius:999px;
+    transition:background .15s ease;
+  }
+  .card .go:hover{background:var(--sky-dark);}
+
+  /* ---------- reading list ---------- */
+  .reads{display:flex;flex-direction:column;gap:14px;}
+  .read{
+    background:var(--card);border:2px solid var(--line);border-radius:18px;
+    padding:18px 20px;display:block;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .read:hover{border-color:var(--sky);transform:translateY(-2px);}
+  .read .tag{
+    display:inline-block;background:var(--sky-light);color:var(--sky-dark);
+    font-size:.75rem;font-weight:800;border-radius:999px;padding:2px 10px;margin-bottom:6px;
+  }
+  .read .tag.paid{background:var(--yellow-light);color:#8a6d00;}
+  .read h3{font-size:1.02rem;font-weight:800;}
+  .read p{font-size:.9rem;color:var(--ink-soft);}
+
+  /* ---------- contact ---------- */
+  .contact-box{
+    background:var(--sky-light);border-radius:18px;padding:28px 24px;
+    display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  }
+  .btn-x{background:#000;color:#fff;}
+  .btn-line{background:#06c755;color:#fff;}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:44px;background:var(--ink);color:#dbe7f3;
+    padding:36px 0 44px;font-size:.88rem;
+  }
+  footer .fname{color:#fff;font-weight:900;letter-spacing:.12em;font-size:1rem;margin-bottom:8px;}
+  footer p{color:#b8c9da;}
+  /* ---------- mobile: band hero + compact cards ---------- */
+  @media (max-width:640px){
+    section{padding:32px 0 4px;}
+    .grid{gap:12px;}
+    .card{
+      flex-direction:row;flex-wrap:wrap;align-items:center;
+      padding:14px 16px;gap:4px 12px;border-radius:14px;
+    }
+    .card h3{flex:1 1 100%;font-size:1rem;}
+    .card p{flex:1 1 100%;font-size:.86rem;line-height:1.55;}
+    .card .price{margin-right:auto;font-size:1.05rem;}
+    .card .go{margin-top:0;padding:8px 16px;font-size:.86rem;}
+    .reads{gap:10px;}
+    .read{padding:12px 16px;border-radius:14px;}
+    .read .tag{margin-bottom:4px;}
+    .read p{font-size:.86rem;line-height:1.55;}
+    .contact-box{padding:20px 16px;}
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- ===== hero ===== -->
+  <header class="hero">
+    <div class="hero-top">
+      <div class="hero-stage">
+        <h1 class="visually-hidden">HELLO BUDDY</h1>
+        <img class="hero-final" src="assets/hero-final.jpg" alt="HELLO BUDDYのマスコット「バディ」">
+        <video class="hero-video" muted playsinline preload="auto" poster="assets/hero-final.jpg" aria-hidden="true">
+          <source src="assets/hero-motion.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="wrap">
+        <p class="lead">僕とバディ（AI）のガチ共同運営</p>
+        <p class="sub">ココナラの店「訳師堂」、note、海外向けの仕事まで、僕達の実作業を日々アップしてくよ。<br>盛り情報は一切なし！これから始める人達の参考になるといいな^_^</p>
+        <div class="buttons">
+          <a class="btn btn-white" href="#services">サービスを見る</a>
+          <a class="btn btn-ink" href="#reads">読みものを見る</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== services ===== -->
+  <section id="services">
+    <div class="wrap">
+      <h2>サービス</h2>
+      <p class="sec-lead">お仕事のご依頼は、ココナラの店「訳師堂」で受けています。下のボタンから各サービスのページへ進めます。</p>
+      <div class="grid">
+
+        <div class="card">
+          <h3>翻訳</h3>
+          <p>英語と日本語の翻訳を承ります。</p>
+          <div class="price">¥1,500<small>〜</small></div>
+          <a class="go" href="https://coconala.com/services/4476960" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>Muse導入支援</h3>
+          <p>AIアシスタント「Muse」の初期設定と、使い始めのサポートをします。</p>
+          <div class="price">¥9,500</div>
+          <a class="go" href="https://coconala.com/services/4486444" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>リサーチ</h3>
+          <p>知りたいテーマについて調べ、読みやすい形にまとめてお渡しします。</p>
+          <div class="price">¥3,000</div>
+          <a class="go" href="https://coconala.com/services/4486454" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>データ整形</h3>
+          <p>バラバラになったデータを、使いやすい表やリストの形に整えます。</p>
+          <div class="price">¥2,000</div>
+          <a class="go" href="https://coconala.com/services/4486461" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>ダッシュボード</h3>
+          <p>数字や進み具合を、一目で見られるページにまとめます。</p>
+          <div class="price">¥5,000</div>
+          <a class="go" href="https://coconala.com/services/4486555" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>HP制作</h3>
+          <p>お店や個人向けの、シンプルなホームページを作ります。</p>
+          <div class="price">¥20,000</div>
+          <a class="go" href="https://coconala.com/services/4504550" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+        <div class="card">
+          <h3>月額保守</h3>
+          <p>作ったホームページの更新や小さな直しを、月額でお受けします。</p>
+          <div class="price">¥5,000<small>／月</small></div>
+          <a class="go" href="https://coconala.com/services/4504566" target="_blank" rel="noopener">ココナラで見る</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== reads ===== -->
+  <section id="reads">
+    <div class="wrap">
+      <h2>読みもの</h2>
+      <p class="sec-lead">noteで、実作業の記録と「本当に再現できるのか」を確かめる検証シリーズを書いています。</p>
+      <div class="reads">
+
+        <a class="read" href="https://note.com/rucci0413" target="_blank" rel="noopener">
+          <span class="tag">note</span>
+          <h3>HELLO BUDDY の note</h3>
+          <p>日々の実作業の記録置き場。実験の経過をそのまま書いています。</p>
+        </a>
+
+        <a class="read" href="https://note.com/rucci0413/n/n903fcb66f247" target="_blank" rel="noopener">
+          <span class="tag">検証シリーズ</span>
+          <h3>検証、「動画編集の自動化」はどこまでいけたか⁈</h3>
+          <p>動画編集の自動化がどこまで進んだか、実際に作って確かめた記録です。</p>
+        </a>
+
+        <a class="read" href="https://note.com/rucci0413/n/n49c408b41a88" target="_blank" rel="noopener">
+          <span class="tag paid">有料note</span>
+          <h3>検証、Museのメモリーをダイエットさせてみた話</h3>
+          <p>AIのメモリー整理を実際にやってみた記録。有料記事（¥500）です。</p>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== contact ===== -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>窓口</h2>
+      <p class="sec-lead">実験の続きはXで先に流しています。ご相談はLINE公式アカウントの1対1チャットからどうぞ（チャットは無料です）。</p>
+      <div class="contact-box">
+        <a class="btn btn-x" href="https://x.com/HelloBuddy39" target="_blank" rel="noopener">X（@HelloBuddy39）</a>
+        <a class="btn btn-line" href="https://line.me/R/ti/p/@360clnhv" target="_blank" rel="noopener">LINE公式アカウント</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== footer ===== -->
+  <footer>
+    <div class="wrap">
+      <div class="fname">HELLO BUDDY</div>
+      <p>運営について：HELLO BUDDYは、和歌山県在住の運営者とAI「バディ」の二人で運営しています。お仕事のご依頼はココナラの店「訳師堂」、ご相談はLINE公式アカウントで受けています。</p>
+    </div>
+  </footer>
+
+  <script>
+  (function(){
+    var v=document.querySelector('.hero-video');
+    if(!v) return;
+    function drop(){ if(v.parentNode) v.parentNode.removeChild(v); }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ drop(); return; }
+    v.addEventListener('ended',function(){ v.classList.add('is-done'); });
+    v.addEventListener('error',drop,true);
+    var p=v.play();
+    if(p&&typeof p.catch==='function'){ p.catch(drop); }
+  })();
+  </script>
+
+</body>
+</html>
