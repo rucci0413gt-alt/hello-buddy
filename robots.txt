@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 公開後にサイトマップのURLが確定したら、下の行のコメントを外してURLを差し替える
+# Sitemap: https://example.com/sitemap.xml
